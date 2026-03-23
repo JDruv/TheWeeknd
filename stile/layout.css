@@ -1,0 +1,90 @@
+body {
+  font-family: 'Oswald', sans-serif;
+  background: url('../immagini/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  backdrop-filter: blur(5px);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 album per riga su desktop */
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-items: center;
+}
+
+.card-list li {
+  background-color: #2a2a2a;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 150px;
+  height: 200px;
+}
+
+.card-list li:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.2rem;
+  margin: 0.5rem;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+}
+
+
+/* Tablet styles */
+@media screen and (min-width: 600px) and (max-width: 1024px) {
+  .card-list {
+    grid-template-columns: repeat(3, 1fr); /* 3 album per riga su tablet */
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile styles */
+@media screen and (max-width: 599px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 album per riga su mobile */
+    gap: 1rem;
+  }
+}
+
+/* Small mobile styles */
+@media screen and (max-width: 399px) {
+  .card-list {
+    grid-template-columns: 1fr; /* 1 album per riga su schermi molto piccoli */
+    gap: 1rem;
+  }
+}

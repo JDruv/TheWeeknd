@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informazioni Salvate</title>
+    <link rel="stylesheet" href="./stile/navbar.css">
+    <link rel="stylesheet" href="./stile/footer.css">
+    <script src="script/script.js"></script>
+    <style>
+body {
+  font-family: 'Oswald', sans-serif;
+  background: url('../immagini/background.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  backdrop-filter: blur(5px);
+  font-weight: bold;
+  color: #ffcc00;
+}
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            color: white;
+        }
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+        #clearData {
+    padding: 10px 20px;
+    background-color: #d9534f; /* Rosso */
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+#clearData:hover {
+    background-color: #c9302c; /* Colore rosso scuro al passaggio del mouse */
+}
+
+#clearData:active {
+    background-color: #ac2925; /* Colore rosso ancora più scuro quando cliccato */
+}
+    /* Stili per la navbar */
+
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar"></nav>
+    <div class="container">
+        <h2>Informazioni Salvate</h2>
+        <label for="userSelect">Seleziona un utente:</label>
+        <select id="userSelect"></select>
+        <div id="userInfo"></div>
+        <button id="clearData">Elimina Tutti i Dati</button>
+    </div>
+    <br><br>
+    <script>
+        
+        document.addEventListener("DOMContentLoaded", function () {
+            const formDataList = JSON.parse(localStorage.getItem("formDataList")) || [];
+            const userSelect = document.getElementById("userSelect");
+            const userInfo = document.getElementById("userInfo");
+            
+            function displayUser(index) {
+                if (formDataList[index]) {
+                    userInfo.innerHTML = `
+                        <p><strong>Nome:</strong> ${formDataList[index].nome}</p>
+                        <p><strong>Cognome:</strong> ${formDataList[index].cognome}</p>
+                        <p><strong>Indirizzo:</strong> ${formDataList[index].indirizzo}</p>
+                        <p><strong>Email:</strong> ${formDataList[index].email}</p>
+                        <p><strong>Partecipa al tour:</strong> ${formDataList[index].tour}</p>
+                        <p><strong>Riceve informazioni via email:</strong> ${formDataList[index].info_email}</p>
+                    `;
+                }
+            }
+            
+            formDataList.forEach((data, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = `${data.nome} ${data.cognome}`;
+                userSelect.appendChild(option);
+            });
+            
+            userSelect.addEventListener("change", function () {
+                displayUser(this.value);
+            });
+            
+            if (formDataList.length > 0) {
+                displayUser(0);
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const clearDataButton = document.getElementById("clearData");
+    
+            // Funzione per eliminare tutti i dati dal localStorage
+            clearDataButton.addEventListener("click", function () {
+                localStorage.removeItem("formDataList");  // Elimina i dati salvati
+                alert("Tutti i dati sono stati eliminati.");  // Mostra un messaggio
+                window.location.reload(); // Ricarica la pagina per aggiornare l'interfaccia
+            });
+        });
+    </script>
+</body>
+</html>

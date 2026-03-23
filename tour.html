@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Weeknd Tour 2025</title>
+  <link rel="stylesheet" href="./stile/tour.css">
+  <link rel="stylesheet" href="./stile/form.css">
+  <link rel="stylesheet" href="./stile/navbar.css">
+  <link rel="stylesheet" href="./stile/footer.css">
+  <script src="script/script.js"></script>
+  <style>
+    /* Aggiusta il contenuto per non sovrapporsi alla navbar */
+    .container {
+      margin-top: 60px;
+    }
+  </style>
+  <script>
+    function showInlineAlertAndOpenMap(element, url) {
+      const alertSpan = document.createElement('span');
+      alertSpan.textContent = " I biglietti non sono ancora acquistabili.";
+      alertSpan.style.color = 'red';
+      alertSpan.style.marginLeft = '10px';
+      element.appendChild(alertSpan);
+
+      setTimeout(() => {
+        element.removeChild(alertSpan);
+        window.open(url, '_blank');
+      }, 4000);
+    }
+  </script>
+      <script>
+       document.addEventListener("DOMContentLoaded", function () {
+    const form = document.querySelector("form");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const formData = {
+            nome: document.getElementById("nome").value,
+            cognome: document.getElementById("cognome").value,
+            indirizzo: document.getElementById("indirizzo").value,
+            email: document.getElementById("email").value,
+            tour: document.querySelector("input[name='tour']:checked")?.value || "No",
+            info_email: document.getElementById("info_email").checked ? "Sì" : "No"
+        };
+
+        let storedData = JSON.parse(localStorage.getItem("formDataList")) || [];
+
+        // Controlla se l'email è già presente
+        const emailExists = storedData.some(entry => entry.email === formData.email);
+        if (emailExists) {
+            alert("Errore: Questa email è già stata registrata.");
+            return;
+        }
+
+        storedData.push(formData);
+        localStorage.setItem("formDataList", JSON.stringify(storedData));
+
+        // Resetta il form
+        form.reset();
+
+        // Aggiorna la pagina per riflettere i nuovi dati
+        window.location.href = "info.html";
+    });
+});
+
+    </script>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+  <div class="container">
+    <h1>AFTER HOURS TILL DAWN TOUR</h1>
+    <img src="./immagini/twFont.png" class="twFont" alt="Immagine The Weeknd Logo">
+    <ul class="tour-dates">
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Parigi,+Francia')">
+        <span class="date">15 Marzo 2025</span> - Parigi, Francia
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Milano,+Italia')">
+        <span class="date">22 Marzo 2025</span> - Milano, Italia
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Berlino,+Germania')">
+        <span class="date">29 Marzo 2025</span> - Berlino, Germania
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Barcellona,+Spagna')">
+        <span class="date">5 Aprile 2025</span> - Barcellona, Spagna
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Londra,+Regno+Unito')">
+        <span class="date">12 Aprile 2025</span> - Londra, Regno Unito
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Amsterdam,+Paesi+Bassi')">
+        <span class="date">19 Aprile 2025</span> - Amsterdam, Paesi Bassi
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Madrid,+Spagna')">
+        <span class="date">26 Aprile 2025</span> - Madrid, Spagna
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Lisbona,+Portogallo')">
+        <span class="date">3 Maggio 2025</span> - Lisbona, Portogallo
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Vienna,+Austria')">
+        <span class="date">10 Maggio 2025</span> - Vienna, Austria
+      </li>
+      <li onclick="showInlineAlertAndOpenMap(this, 'https://www.google.com/maps/place/Zurigo,+Svizzera')">
+        <span class="date">17 Maggio 2025</span> - Zurigo, Svizzera
+      </li>
+    </ul>
+  </div>
+   <br><br>
+   <div class="containerF">
+    <h2>Compila il form per rimanere aggiornato!</h2>
+    <form action="#" method="post">
+        <div class="form-group">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required placeholder="Inserisci il tuo nome">
+        </div>
+        <div class="form-group">
+            <label for="cognome">Cognome:</label>
+            <input type="text" id="cognome" name="cognome" required placeholder="Inserisci il tuo cognome">
+        </div>
+        <div class="form-group">
+            <label for="indirizzo">Via e numero:</label>
+            <input type="text" id="indirizzo" name="indirizzo" required placeholder="Inserisci il tuo indirizzo">
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required placeholder="Inserisci la tua email">
+        </div>
+        <div class="form-group">
+            <label>Vuoi partecipare al tour?</label>
+            <input type="radio" id="tour_si" name="tour" value="si" required>
+            <label for="tour_si">Sì</label>
+            <input type="radio" id="tour_no" name="tour" value="no">
+            <label for="tour_no">No</label>
+        </div>
+        <div class="form-group">
+            <label>Vuoi ricevere informazioni via email?</label>
+            <input type="checkbox" id="info_email" name="info_email" value="si">
+            <label for="info_email">Sì, desidero ricevere aggiornamenti</label>
+        </div>
+        <button type="submit" class="submit-btn">Invia</button>
+    </form>
+</div>
+</body>
+</html> 

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE WEEKND - Timeline Album</title>
+  <link rel="stylesheet" href="./stile/footer.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="./stile/navbar.css">
+  <style>
+    @font-face {
+      font-family: theweekndfont;
+      src: url(./stile/THEWEEKNDFONT.ttf);
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: url('./immagini/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: rgb(255, 255, 255);
+      padding: 80px 0 50px 0;
+      margin: 0;
+      backdrop-filter: blur(5px);
+      overflow-x: hidden;
+    }
+    
+    .page-title {
+      text-align: center;
+      font-size: 48px;
+      font-weight: bold;
+      margin: 20px 0 40px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    .timeline {
+      position: relative;
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 50px;
+    }
+    .timeline-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4px;
+      height: 100%;
+      background: #ffffff;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    .timeline-item {
+      position: relative;
+      width: 45%;
+      padding: 20px;
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      z-index: 2;
+    }
+    .timeline-item h2 {
+      font-size: 32px;
+      font-weight: bold;
+      position: relative;
+      display: inline-block;
+      margin: 10px 0;
+      padding: 10px 20px;
+    }
+    .timeline-item h2 a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .timeline-item h2 a:hover {
+      color: #ff4444;
+      transform: scale(1.05);
+    }
+    .timeline-item span {
+      font-size: 24px;
+      font-weight: bold;
+      display: block;
+    }
+    .timeline-item:nth-child(odd) {
+      left: 0;
+      text-align: right;
+    }
+    .timeline-item:nth-child(even) {
+      left: 55%;
+      text-align: left;
+    }
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    .title-box {
+      position: absolute;
+      top: -10px;
+      left: -20px;
+      width: calc(100% + 40px);
+      height: calc(100% + 20px);
+      stroke: white;
+      stroke-width: 3;
+      fill: none;
+    }
+    .line1, .line2, .line3, .line4 {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+    .show .line1 {
+      animation: drawLine 0.5s ease-out forwards;
+    }
+    .show .line2 {
+      animation: drawLine 0.5s ease-out 0.5s forwards;
+    }
+    .show .line3 {
+      animation: drawLine 0.5s ease-out 1s forwards;
+    }
+    .show .line4 {
+      animation: drawLine 0.5s ease-out 1.5s forwards;
+    }
+    @keyframes drawLine {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    .description {
+      opacity: 0;
+      font-size: 18px;
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 5px;
+      transition: opacity 0.6s ease-out;
+    }
+    .show .description {
+      opacity: 1;
+    }
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid white;
+      width: 0;
+    }
+    .show .typewriter {
+      animation: typing 2s steps(40, end) forwards, blink 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      from, to { border-color: transparent; }
+      50% { border-color: white; }
+    }
+    h2 {
+      font-family: theweekndfont;
+    }
+
+    /* Responsive per mobile */
+    @media (max-width: 768px) {
+      body {
+        padding: 60px 0 20px 0;
+      }
+
+      .page-title {
+        font-size: 32px;
+        margin: 10px 0 20px;
+      }
+      .timeline {
+        width: 100%;
+        padding-top: 20px;
+      }
+      .timeline-line {
+        left: 20px;
+        transform: none;
+      }
+      .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        text-align: left;
+        padding: 10px 20px 10px 50px;
+        margin-bottom: 40px;
+      }
+      .timeline-item h2 {
+        font-size: 24px;
+        padding: 5px 10px;
+      }
+      .timeline-item span {
+        font-size: 18px;
+      }
+      .description {
+        font-size: 14px;
+        padding: 5px;
+      }
+      .title-box {
+        top: -5px;
+        left: -10px;
+        width: calc(100% + 20px);
+        height: calc(100% + 10px);
+        stroke-width: 2;
+      }
+      canvas {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+  
+  <h1 class="page-title">The Weeknd Timeline</h1>
+  
+  <div class="timeline" id="timeline">
+    <div class="timeline-line"></div>
+    <canvas id="timelineCanvas"></canvas>
+    <div class="timeline-item">
+      <span>2025</span>
+      <h2 title="Hurry Up Tomorrow"><a href="advanced_album.html">Hurry Up Tomorrow</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">Un viaggio futuristico nell'universo</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span>2022</span>
+      <h2 title="Dawn FM"><a href="advanced_album.html">Dawn FM</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">Un album con vibes anni '80</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span>2020</span>
+      <h2 title="After Hours"><a href="advanced_album.html">After Hours</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">Un mix di synth-pop e R&B</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span>2018</span>
+      <h2 title="My Dear Melancholy"><a href="advanced_album.html">My Dear Melancholy</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">Un EP intimo e malinconico.</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span>2016</span>
+      <h2 title="Starboy"><a href="advanced_album.html">Starboy</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">Un'esplosione di pop stellari.</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span>2015</span>
+      <h2 title="Beauty Behind The Madness"><a href="advanced_album.html">Beauty Behind The Madness</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">Un successo con hit come 'The Hills'.</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span>2013</span>
+      <h2 title="Kiss Land"><a href="advanced_album.html">Kissland</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">Un viaggio cinematico.</span>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <span>2012</span>
+      <h2 title="Trilogy"><a href="advanced_album.html">Trilogy</a>
+        <svg class="title-box">
+          <line class="line1" x1="0" y1="0" x2="100%" y2="0"/>
+          <line class="line2" x1="100%" y1="0" x2="100%" y2="100%"/>
+          <line class="line3" x1="100%" y1="100%" x2="0" y2="100%"/>
+          <line class="line4" x1="0" y1="100%" x2="0" y2="0"/>
+        </svg>
+      </h2>
+      <div class="description">
+        <span class="typewriter">il suo stile unico.</span>
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const items = document.querySelectorAll(".timeline-item");
+      const canvas = document.getElementById("timelineCanvas");
+      const ctx = canvas.getContext("2d");
+      const timeline = document.getElementById("timeline");
+
+      function resizeCanvas() {
+        canvas.width = timeline.offsetWidth;
+        canvas.height = timeline.offsetHeight;
+        drawLines();
+      }
+
+      function drawLines() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const centerX = canvas.width / 2;
+
+        items.forEach((item, index) => {
+          if (item.classList.contains("show")) {
+            const rect = item.getBoundingClientRect();
+            const timelineRect = timeline.getBoundingClientRect();
+            const itemCenterY = rect.top + rect.height / 2 - timelineRect.top;
+            const title = item.querySelector("h2");
+            const titleRect = title.getBoundingClientRect();
+            const titleCenterY = titleRect.top + titleRect.height / 2 - timelineRect.top;
+
+            ctx.beginPath();
+            ctx.strokeStyle = "white";
+            ctx.lineWidth = 4;
+            ctx.moveTo(centerX, itemCenterY);
+            if (index % 2 === 0) {
+              ctx.lineTo(titleRect.right - timelineRect.left + 20, titleCenterY);
+            } else {
+              ctx.lineTo(titleRect.left - timelineRect.left - 20, titleCenterY);
+            }
+            ctx.stroke();
+          }
+        });
+      }
+
+      function checkVisibility() {
+        items.forEach(item => {
+          const rect = item.getBoundingClientRect();
+          const windowHeight = window.innerHeight;
+          if (rect.top <= windowHeight * 0.8 && rect.bottom >= 0) {
+            item.classList.add("show");
+          }
+        });
+        drawLines();
+      }
+
+      window.addEventListener("scroll", checkVisibility);
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      checkVisibility(); // Controlla la visibilità iniziale
+    });
+  </script>
+    <script src="script/script.js"></script>
+</body>
+</html>

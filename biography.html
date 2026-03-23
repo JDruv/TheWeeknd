@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>The Weeknd - Biografia</title>
+  <link rel="stylesheet" href="./stile/biography.css">
+  <link rel="stylesheet" href="./stile/navbar.css">
+  <link rel="stylesheet" href="./stile/footer.css">
+  <script src="script/script.js"></script>
+  <style>
+    /* Aggiusta il contenuto per non sovrapporsi alla navbar */
+    .container {
+      margin-top: 60px;
+    }
+/* Aggiungi animazioni di entrata */
+.bio-section {
+  opacity: 0; /* Nascondi inizialmente i div */
+  transform: translateY(30px); /* Posiziona i div fuori dallo schermo (in basso) */
+  animation: slideIn 1s ease-out forwards; /* Aggiungi l'animazione */
+}
+
+.bio-section:nth-child(1) {
+  animation-delay: .3s; /* Ritardo per il primo div */
+}
+
+.bio-section:nth-child(2) {
+  animation-delay: .6s; /* Ritardo per il secondo div */
+}
+
+.bio-section:nth-child(3) {
+  animation-delay: .9s; /* Ritardo per il terzo div */
+}
+
+.bio-section:nth-child(4) {
+  animation-delay: 1.2s; /* Ritardo per il quarto div */
+}
+
+/* Definisci l'animazione */
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(50px); /* I div partono fuori dalla schermata */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* I div si spostano alla loro posizione finale */
+  }
+}
+
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar"></nav>
+  <div class="container">
+    <h1>The Weeknd</h1>
+    <div class="bio-content">
+      <div class="bio-section">
+        <h2>Primi Anni</h2>
+        <p>Abel Makkonen Tesfaye, conosciuto professionalmente come The Weeknd, è nato il 16 febbraio 1990 a Toronto, Ontario. Figlio di immigrati etiopi, è cresciuto a Scarborough con sua madre e sua nonna.</p>
+      </div>
+      
+      <div class="bio-section">
+        <h2>Ascesa alla Fama</h2>
+        <p>Nel 2010, The Weeknd ha caricato anonimamente diverse canzoni su YouTube sotto il nome "The Weeknd". Ha pubblicato tre mixtape da nove tracce durante il 2011: House of Balloons, Thursday ed Echoes of Silence, che hanno ricevuto il plauso della critica.</p>
+      </div>
+      
+      <div class="bio-section">
+        <h2>Successo Mainstream</h2>
+        <p>Dopo aver firmato con Republic Records nel 2012, ha pubblicato l'album compilation Trilogy. Il suo primo album in studio Kiss Land è uscito nel 2013. Ha ottenuto un enorme successo mainstream con Beauty Behind the Madness (2015), che includeva i singoli di successo "Can't Feel My Face" e "The Hills".</p>
+      </div>
+      
+      <div class="bio-section">
+        <h2>Anni Recenti</h2>
+        <p>The Weeknd ha continuato a dominare l'industria musicale con album di successo come Starboy (2016), After Hours (2020), Dawn FM (2022) e Hurry Up To Tomorrow (2025). La sua esibizione durante l'intervallo del Super Bowl LV nel 2021 è stata vista da oltre 100 milioni di spettatori.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html> 

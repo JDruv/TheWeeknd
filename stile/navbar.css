@@ -1,0 +1,82 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.9);
+  padding: 15px 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  width: 100vw;
+}
+
+/* Contenitore per hamburger e menu */
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.hamburger {
+  display: none;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  position: absolute;
+  left: 20px;
+}
+
+#nav-links {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  margin: 0;
+}
+
+#nav-links li {
+  margin: 0 20px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.navbar a:hover {
+  color: #ff4444;
+}
+
+/* Modalità mobile: schermi inferiori a 600px */
+@media (max-width: 600px) {
+  .nav-container {
+      justify-content: space-between;
+  }
+  .hamburger {
+      display: block;
+  }
+  /* Nascondi il menu di default */
+  #nav-links {
+      display: none;
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.9);
+      position: absolute;
+      top: 15px; /* Altezza della navbar */
+      left: 0;
+      width: 100%;
+      padding: 10px 0;
+  }
+  /* Mostra il menu quando la classe active è presente */
+  #nav-links.active {
+      display: flex;
+  }
+  #nav-links li {
+      margin: 10px 0;
+      text-align: center;
+  }
+}

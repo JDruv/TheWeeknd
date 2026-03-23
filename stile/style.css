@@ -1,0 +1,218 @@
+/* Reset base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+  /* Import font personalizzato */
+  @font-face {
+    font-family: theweekndfont;
+    src: url(./THEWEEKNDFONT.ttf);
+  }
+  
+  /* Tema scuro epico */
+  body {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  
+  /* Layout principale */
+  #main {
+    display: flex;
+    width: 100vw;
+    height: calc(100vh - 40px); /* Ridotto leggermente per evitare overflow */
+    position: relative;
+    margin-top: 40px; /* Allineato con l'altezza della navbar */
+  }
+
+
+   #albumTimeline {
+    width: 28vw;
+    height: calc(100vh - 40px);
+    background: rgba(79, 79, 79, 0.95);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid rgba(255, 255, 255, 0.2);
+    gap: 0;
+    overflow: hidden; /* Nasconde eventuali overflow */
+  }
+  
+  /* Ogni riga contiene l'immagine e la data */
+  .album-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc((100vh - 40px) / 8); /* Diviso esattamente per 8 */
+    padding: 1vh;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  } 
+  
+  /* Contenitore per l'immagine dell'album */
+  .album-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+  
+  /* Stili per le immagini con transizione ed effetto hover */
+  .album-img img {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  
+  .album-img img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 15px 3px rgba(255, 255, 255, 0.3);
+  }
+  
+  /* Dimensioni personalizzate per ogni album */
+  #HUT, #DAWNFM, #AFTERHOURS, #MYDEAR, #STARBOY, #BBTM, #KISSLAND, #TRILOGY {
+    width: 11vw;
+    height: 10vh; /* Leggermente più piccolo dell'altezza della riga */
+    object-fit: contain;
+  }
+  
+  /* Contenitore della data */
+  .album-date {
+    position: relative;
+    width: 80px;      /* Larghezza fissa per mantenere la colonna */
+    text-align: center;
+  }
+  
+  /* La linea verticale fissa (pseudo-elemento) */
+  .album-date::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background-color: rgba(240, 240, 240, 0.6);
+  }
+  
+  /* La data (testo) centrata sulla linea con effetto glow */
+  .year {
+    position: relative;
+    padding-right: 2vw;
+    z-index: 1;
+    font-weight: bold;
+    font-size: 1.2vw;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+  }
+  
+  /* Sezione Immagine di Background e Testi Animati */
+  #imageBackground {
+    width: 72vw;
+    height: calc(100vh - 40px);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Immagine di background con overlay scuro */
+  #imageBackground img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    filter: brightness(0.7);
+  }
+  
+  /* Animazioni */
+  @keyframes slideUp {
+    from {
+      transform: translate(-50%, 100%);
+      opacity: 0;
+    }
+    to {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+    }
+  }
+  
+  /* Modifica anche la navbar per assicurarci che sia della giusta altezza */
+  nav {
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 40px; /* Altezza fissa */
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centra verticalmente il contenuto */
+  }
+  
+  /* Tablet styles */
+  @media screen and (min-width: 600px) and (max-width: 1024px) {
+    #main {
+      height: calc(100vh - 50px);
+    }
+
+    #albumTimeline {
+      width: 35vw;
+    }
+
+    .album-row {
+      margin: 15px 0;
+    }
+
+    .album-img img {
+      width: 180px;
+      height: 180px;
+    }
+
+    #logo {
+      font-size: 32px;
+    }
+
+    nav {
+      height: 50px;
+    }
+  }
+  
+  /* Mobile styles */
+  @media screen and (max-width: 599px) {
+    #main {
+      flex-direction: column;
+      height: 100vh;
+      margin-top: 0;
+      background: none; /* Rimuove lo sfondo grigio */
+    }
+
+    #albumTimeline {
+      width: 100%;
+      height: 100vh; /* Occupa l'intero schermo */
+      max-height: none;
+      overflow-y: auto;
+      background: none; /* Rimuove lo sfondo grigio */
+      padding: 0; /* Rimuove il padding per un layout più compatto */
+    }
+
+    .album-row {
+      flex-direction: column;
+      align-items: center;
+      margin: 15px 0;
+      background: none; /* Rimuove lo sfondo grigio */
+    }
+
+    .album-img img {
+      width: 150px;
+      height: 150px;
+      border-radius: 5px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Aggiunge un'ombra per far risaltare le immagini */
+    }
+
+    #imageBackground {
+      display: none; /* Nasconde l'immagine di background */
+    }
+
+    #logo {
+      display: none; /* Nasconde il logo */
+    }
+
+  }
+  
